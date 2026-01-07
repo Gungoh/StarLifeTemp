@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ShipBlueprint" load_steps=4 format=3 uid="uid://b4elluaew08lu"]
+
+[ext_resource type="Script" uid="uid://cw00qc2g32kks" path="res://scripts/core/resource/ship/ShipBlueprint.gd" id="1_vxmuu"]
+[ext_resource type="Script" uid="uid://cnlopiyj38a2a" path="res://scripts/core/resource/ship/ShipGrid.gd" id="2_o3ptf"]
+
+[sub_resource type="Resource" id="Resource_o3ptf"]
+script = ExtResource("2_o3ptf")
+_grid = {
+Vector2i(1, 5): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+,
+Vector2i(1, 6): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+,
+Vector2i(2, 6): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+,
+Vector2i(2, 7): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+,
+Vector2i(2, 8): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+,
+Vector2i(3, 8): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+,
+Vector2i(4, 7): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+,
+Vector2i(4, 8): Object(RefCounted,"script":Resource("res://scripts/core/resource/ship/ShipGridCell.gd"))
+
+}
+
+[resource]
+script = ExtResource("1_vxmuu")
+name = &""
+structure = 0
+daily_supply = 0.0
+fuel_per_distance = 0.0
+jump_fuel_per_ly = 0.0
+base_mass = 0.0
+base_speed = 0.0
+ship_class = 0
+mass_sensitivity = 0.0
+salvage_efficiency = 0.0
+ship_grid = SubResource("Resource_o3ptf")
+ship_role = 0

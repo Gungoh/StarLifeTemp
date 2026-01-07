@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://tsusosxhbvbg"]
+
+[node name="BattleScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EnemySection" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 600.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="EnemyShip" type="Node2D" parent="EnemySection"]
+
+[node name="Sprite2D" type="Sprite2D" parent="EnemySection/EnemyShip"]
+
+[node name="Area2D" type="Area2D" parent="EnemySection/EnemyShip"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemySection/EnemyShip/Area2D"]
+
+[node name="EnemyStatus" type="HBoxContainer" parent="EnemySection"]
+layout_mode = 2
+
+[node name="StructureBar" type="ProgressBar" parent="EnemySection/EnemyStatus"]
+layout_mode = 2
+
+[node name="ArmorBar" type="ProgressBar" parent="EnemySection/EnemyStatus"]
+layout_mode = 2
+
+[node name="ShieldBar" type="ProgressBar" parent="EnemySection/EnemyStatus"]
+layout_mode = 2
+
+[node name="PlayerSection" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -680.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PlayerShip" type="Node2D" parent="PlayerSection"]
+
+[node name="Sprite2D" type="Sprite2D" parent="PlayerSection/PlayerShip"]
+
+[node name="Area2D" type="Area2D" parent="PlayerSection/PlayerShip"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerSection/PlayerShip/Area2D"]
+
+[node name="PlayerStatus" type="HBoxContainer" parent="PlayerSection"]
+layout_mode = 2
+
+[node name="StructureBar" type="ProgressBar" parent="PlayerSection/PlayerStatus"]
+layout_mode = 2
+
+[node name="ArmorBar" type="ProgressBar" parent="PlayerSection/PlayerStatus"]
+layout_mode = 2
+
+[node name="ShieldBar" type="ProgressBar" parent="PlayerSection/PlayerStatus"]
+layout_mode = 2
+
+[node name="BattleControls" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="TacticalSkill" type="Button" parent="BattleControls"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "战术技能"
+
+[node name="RetreatButton" type="Button" parent="BattleControls"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "撤退"

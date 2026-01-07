@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UIViewConfig" load_steps=3 format=3 uid="uid://cav8qoyhofqic"]
+
+[ext_resource type="Script" uid="uid://crrie6ha3cat5" path="res://scripts/core/ui/UIViewConfig.gd" id="1_dm6d8"]
+[ext_resource type="PackedScene" uid="uid://3387wvdu0nlp" path="res://scenes/ui/CabinUI/OrderConfirmPanel.tscn" id="1_icljw"]
+
+[resource]
+script = ExtResource("1_dm6d8")
+id = &"OrderConfirmPanel"
+prefab = ExtResource("1_icljw")
+is_loaded = true
+metadata/_custom_type_script = "uid://crrie6ha3cat5"

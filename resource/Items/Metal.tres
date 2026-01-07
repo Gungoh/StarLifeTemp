@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3 uid="uid://dox2r3mgf7em2"]
+
+[ext_resource type="Script" uid="uid://bmlvtut7rpfqi" path="res://scripts/core/resource/items/ResourceItem.gd" id="1_4t6vj"]
+
+[resource]
+script = ExtResource("1_4t6vj")
+id = "Metal"
+type = 0
+item_name = "金属"
+description = "普通的金属,需要进一步加工形成产品"
+value_per_unit = 1.0
+density = 1.0
+stackable = true
+max_stack = 99999
+metadata = {
+"custom_data": null
+}
+metadata/_custom_type_script = "uid://bmlvtut7rpfqi"

@@ -1,0 +1,176 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbsb571crxo5n"]
+
+[ext_resource type="Script" uid="uid://dgrf145ir5yh8" path="res://scripts/core/ui/CabinUI/CabinView.gd" id="1_4hsku"]
+[ext_resource type="PackedScene" uid="uid://bbej0kfp0ikca" path="res://scenes/ui/CabinUI/CargoBar.tscn" id="2_3h76c"]
+
+[node name="CabinView" type="Control"]
+layout_mode = 3
+anchor_top = 0.131
+anchor_right = 1.0
+anchor_bottom = 0.95
+offset_top = 0.319977
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4hsku")
+
+[node name="InfoRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 120.0
+grow_horizontal = 2
+color = Color(1.73271e-06, 0.63337, 0.63337, 1)
+
+[node name="InfoBar" type="GridContainer" parent="InfoRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="CapacityPanel" type="HBoxContainer" parent="InfoRect/InfoBar"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="TextureRect" type="TextureRect" parent="InfoRect/InfoBar/CapacityPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="InfoRect/InfoBar/CapacityPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "货舱: "
+
+[node name="ProgressBar" type="ProgressBar" parent="InfoRect/InfoBar/CapacityPanel"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 1.0
+value = 30.0
+
+[node name="TaxRatePanel" type="HBoxContainer" parent="InfoRect/InfoBar"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="InfoRect/InfoBar/TaxRatePanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="InfoRect/InfoBar/TaxRatePanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "税率: 10%"
+
+[node name="CabinRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 840.0
+grow_horizontal = 2
+color = Color(0.429386, 0.915011, 1, 1)
+
+[node name="TradeTabBar" type="TabBar" parent="CabinRect"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+current_tab = 0
+tab_count = 3
+tab_0/title = "货舱"
+tab_1/title = "市场"
+tab_2/title = "黑市"
+
+[node name="FilterTabBar" type="TabBar" parent="CabinRect"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_top = 64.0
+offset_bottom = 128.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+current_tab = 0
+tab_count = 5
+tab_0/title = "全部"
+tab_1/title = "材料"
+tab_2/title = "武器"
+tab_3/title = "模块"
+tab_4/title = "其他"
+
+[node name="CargoContainer" type="ScrollContainer" parent="CabinRect"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 128.0
+offset_right = 4.0
+offset_bottom = 720.0
+grow_horizontal = 2
+
+[node name="Container" type="VBoxContainer" parent="CabinRect/CargoContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CargoInfoBar" parent="CabinRect/CargoContainer/Container" instance=ExtResource("2_3h76c")]
+visible = false
+layout_mode = 2
+
+[node name="TradeRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 840.0
+offset_bottom = 1020.0
+grow_horizontal = 2
+color = Color(0.517647, 0.690196, 1, 1)
+
+[node name="Change" type="Label" parent="TradeRect"]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 27.0
+offset_right = -378.0
+offset_bottom = 91.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "变更:0"
+vertical_alignment = 1
+
+[node name="Sum" type="Label" parent="TradeRect"]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 93.0
+offset_right = -378.0
+offset_bottom = 157.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "金额:0"
+vertical_alignment = 1
+
+[node name="OrderConfirmButton" type="Button" parent="TradeRect"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 505.0
+offset_top = 93.0
+offset_right = -19.0
+offset_bottom = 157.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "提交订单"
+
+[connection signal="tab_clicked" from="CabinRect/TradeTabBar" to="." method="_on_trade_tab_bar_tab_clicked"]
+[connection signal="tab_clicked" from="CabinRect/FilterTabBar" to="." method="_on_filter_tab_bar_tab_clicked"]
+[connection signal="pressed" from="TradeRect/OrderConfirmButton" to="." method="_on_order_confirm_button_pressed"]

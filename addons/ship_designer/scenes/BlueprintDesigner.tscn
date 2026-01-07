@@ -1,0 +1,175 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxluur8awi76y"]
+
+[ext_resource type="Script" uid="uid://c6i11qwyqp0yy" path="res://addons/ship_designer/scripts/BlueprintDesigner.gd" id="1_uck0u"]
+[ext_resource type="Script" uid="uid://u8hphl4lomq3" path="res://addons/ship_designer/scripts/GridCanvas.gd" id="2_vdpay"]
+[ext_resource type="Script" uid="uid://cofjrrqfgb1ds" path="res://addons/ship_designer/scripts/PropertyEditor.gd" id="3_b671o"]
+
+[node name="BlueprintDesigner" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uck0u")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 84.0
+grow_horizontal = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="NewButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "新建"
+
+[node name="LoadButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "加载"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "保存"
+
+[node name="ClearButton" type="Button" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+text = "清空"
+
+[node name="ModeSwitch" type="OptionButton" parent="VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Core"
+popup/item_0/id = 0
+popup/item_1/text = "Allow"
+popup/item_1/id = 1
+
+[node name="GridButton" type="CheckButton" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+button_pressed = true
+text = "网格"
+
+[node name="CurEditLabel" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 28
+text = "当前编辑:"
+vertical_alignment = 1
+
+[node name="HSplitContainer" type="HSplitContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.066
+anchor_right = 1.0
+anchor_bottom = 0.959
+offset_top = -0.479996
+offset_bottom = -0.52002
+grow_horizontal = 2
+grow_vertical = 2
+split_offset = 480
+drag_area_highlight_in_editor = true
+
+[node name="GridCanvas" type="Control" parent="HSplitContainer"]
+layout_mode = 2
+script = ExtResource("2_vdpay")
+zoom_level = 2.0
+
+[node name="ScrollContainer" type="Control" parent="HSplitContainer"]
+layout_mode = 2
+script = ExtResource("3_b671o")
+
+[node name="Background" type="ColorRect" parent="HSplitContainer/ScrollContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.211765, 0.239216, 0.290196, 1)
+
+[node name="Background" type="MarginContainer" parent="HSplitContainer/ScrollContainer/Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ColorRect" type="ColorRect" parent="HSplitContainer/ScrollContainer/Background/Background"]
+layout_mode = 2
+color = Color(0.129412, 0.14902, 0.180392, 1)
+
+[node name="StatusBar" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -45.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="CoordLabel" type="Label" parent="StatusBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "坐标:(X:12,Y:34)"
+
+[node name="ZoomLabel" type="Label" parent="StatusBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "缩放: 150%"
+
+[node name="StateLabel" type="Label" parent="StatusBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "状态: ✔ 有效"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+filters = PackedStringArray("*.tres;舰船蓝图")
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="."]
+size = Vector2i(400, 200)
+
+[node name="TypeSelectionDialog" type="ConfirmationDialog" parent="."]
+size = Vector2i(200, 115)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TypeSelectionDialog"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 192.0
+offset_bottom = 66.0
+
+[node name="Label" type="Label" parent="TypeSelectionDialog/VBoxContainer"]
+layout_mode = 2
+text = "请选择要创建的类型"
+
+[node name="OptionButton" type="OptionButton" parent="TypeSelectionDialog/VBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "舰船蓝图"
+popup/item_0/id = 0
+popup/item_1/text = "模块"
+popup/item_1/id = 1
+
+[connection signal="file_selected" from="FileDialog" to="." method="_on_file_dialog_file_selected"]
+[connection signal="confirmed" from="TypeSelectionDialog" to="." method="_on_creation_type_confirmed"]

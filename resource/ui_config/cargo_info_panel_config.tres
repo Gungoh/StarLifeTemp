@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UIViewConfig" load_steps=3 format=3 uid="uid://c0rhf5kyolsgn"]
+
+[ext_resource type="Script" uid="uid://crrie6ha3cat5" path="res://scripts/core/ui/UIViewConfig.gd" id="1_47u5j"]
+[ext_resource type="PackedScene" uid="uid://b2g8x3vwjgxaa" path="res://scenes/ui/CabinUI/CargoInfoPanel.tscn" id="1_b2qyb"]
+
+[resource]
+script = ExtResource("1_47u5j")
+id = &"CargoInfoPanel"
+prefab = ExtResource("1_b2qyb")
+metadata/_custom_type_script = "uid://crrie6ha3cat5"

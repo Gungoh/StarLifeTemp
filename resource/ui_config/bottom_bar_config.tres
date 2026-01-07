@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UIViewConfig" load_steps=3 format=3 uid="uid://dueepvr5xms8b"]
+
+[ext_resource type="PackedScene" uid="uid://cs3vqui3updbj" path="res://scenes/ui/ship_ui/BottomBar.tscn" id="1_thntp"]
+[ext_resource type="Script" uid="uid://crrie6ha3cat5" path="res://scripts/core/ui/UIViewConfig.gd" id="2_jwtdi"]
+
+[resource]
+script = ExtResource("2_jwtdi")
+id = &"BottomBar"
+prefab = ExtResource("1_thntp")
+metadata/_custom_type_script = "uid://crrie6ha3cat5"

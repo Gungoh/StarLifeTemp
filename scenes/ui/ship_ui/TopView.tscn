@@ -1,0 +1,90 @@
+[gd_scene load_steps=2 format=3 uid="uid://nt6m2ij0hmtq"]
+
+[ext_resource type="Script" uid="uid://ceedq25wo7aq4" path="res://scripts/core/ui/ship_ui/TopView.gd" id="1_dsm8i"]
+
+[node name="TopView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dsm8i")
+
+[node name="LabelRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 192.0
+grow_horizontal = 2
+color = Color(0.136284, 0.348947, 0.999998, 1)
+
+[node name="TimeLabel" type="Label" parent="LabelRect"]
+layout_mode = 2
+offset_right = 358.0
+offset_bottom = 55.0
+theme_override_font_sizes/font_size = 40
+text = "时间: 2625年3月1日"
+
+[node name="TopBar" type="GridContainer" parent="LabelRect"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 47.0
+offset_bottom = 167.0
+grow_horizontal = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="SupplyPanel" type="HBoxContainer" parent="LabelRect/TopBar"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="LabelRect/TopBar/SupplyPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LabelRect/TopBar/SupplyPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "星币: 100"
+
+[node name="FuelPanel" type="HBoxContainer" parent="LabelRect/TopBar"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="LabelRect/TopBar/FuelPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LabelRect/TopBar/FuelPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "燃料: "
+
+[node name="ProgressBar" type="ProgressBar" parent="LabelRect/TopBar/FuelPanel"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 1.0
+value = 30.0
+
+[node name="CrewPanel" type="HBoxContainer" parent="LabelRect/TopBar"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="LabelRect/TopBar/CrewPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LabelRect/TopBar/CrewPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "补给: 100"
+
+[node name="SailorPanel" type="HBoxContainer" parent="LabelRect/TopBar"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="LabelRect/TopBar/SailorPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LabelRect/TopBar/SailorPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "船员: 12/15"

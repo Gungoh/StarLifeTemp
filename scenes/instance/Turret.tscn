@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bdx40v2g8x56h"]
+
+[ext_resource type="Script" uid="uid://cbui606koicpj" path="res://scripts/core/game/battle/BaseTurret.gd" id="1_qk0e1"]
+[ext_resource type="Texture2D" uid="uid://bfl26lrgpw7hd" path="res://resource/sprite_test/turret1.png" id="2_eglsn"]
+[ext_resource type="PackedScene" uid="uid://d1e4edspenpik" path="res://scenes/instance/Bullet.tscn" id="3_qk0e1"]
+
+[node name="Turret" type="Node2D"]
+script = ExtResource("1_qk0e1")
+bullet_scene = ExtResource("3_qk0e1")
+max_rotation_degrees = 180.0
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_eglsn")
+
+[node name="FireMarker" type="Marker2D" parent="."]
+position = Vector2(0, -26)

@@ -1,0 +1,86 @@
+[gd_scene load_steps=8 format=3 uid="uid://2vyr267cq8nj"]
+
+[ext_resource type="PackedScene" uid="uid://bdx40v2g8x56h" path="res://scenes/instance/Turret.tscn" id="1_wla30"]
+[ext_resource type="Script" uid="uid://trqdsrj51ohv" path="res://scripts/core/game/battle/AutoAiming.gd" id="2_ae7t5"]
+[ext_resource type="Texture2D" uid="uid://c4xwnxulgaf65" path="res://icon.png" id="3_e8g7e"]
+[ext_resource type="Texture2D" uid="uid://cukger6kugcf2" path="res://resource/sprite_test/ship1.png" id="4_6jrco"]
+[ext_resource type="Script" uid="uid://boji4v6x3sd6s" path="res://scripts/core/instance/ship/BaseShip.gd" id="4_oofit"]
+[ext_resource type="Script" uid="uid://pdd1g6mbnf3w" path="res://scripts/core/game/battle/ShipMovement.gd" id="6_w5m82"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o0hhd"]
+radius = 63.0
+height = 244.0
+
+[node name="TestGameScene" type="Node2D"]
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(322, 399)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+texture = ExtResource("3_e8g7e")
+metadata/_edit_lock_ = true
+
+[node name="Ship" type="CharacterBody2D" parent="."]
+position = Vector2(322, 1066)
+script = ExtResource("4_oofit")
+
+[node name="Sprite" type="Sprite2D" parent="Ship"]
+texture = ExtResource("4_6jrco")
+metadata/_edit_lock_ = true
+
+[node name="TurretMarker" type="Marker2D" parent="Ship"]
+position = Vector2(-100, 98)
+metadata/_edit_lock_ = true
+
+[node name="Turret" parent="Ship/TurretMarker" instance=ExtResource("1_wla30")]
+attack_range = 600.0
+stop_threshold = 0.5
+fire_rate = 0.5
+bullet_speed = 800.0
+bullets_per_shot = 4
+burst_delay = 0.1
+enable_spread = true
+spread_angle = 5.0
+max_rotation_degrees = 270.0
+rotate_speed = 90.0
+idle_rotate_limit = 30.0
+idle_rotate_delay = 5.0
+
+[node name="AutoAiming" type="Node" parent="Ship/TurretMarker/Turret" node_paths=PackedStringArray("turret", "_potential_targets")]
+script = ExtResource("2_ae7t5")
+turret = NodePath("..")
+_potential_targets = [NodePath("../../../../Node2D")]
+metadata/_custom_type_script = "uid://trqdsrj51ohv"
+
+[node name="TurretMarker2" type="Marker2D" parent="Ship"]
+position = Vector2(102, 98)
+metadata/_edit_lock_ = true
+
+[node name="Turret2" parent="Ship/TurretMarker2" instance=ExtResource("1_wla30")]
+attack_range = 600.0
+stop_threshold = 0.5
+fire_rate = 5.0
+bullet_speed = 800.0
+bullets_per_shot = 20
+burst_delay = 0.05
+enable_spread = true
+spread_angle = 5.0
+max_rotation_degrees = 270.0
+rotate_speed = 90.0
+idle_rotate_limit = 30.0
+idle_rotate_delay = 5.0
+
+[node name="AutoAiming" type="Node" parent="Ship/TurretMarker2/Turret2" node_paths=PackedStringArray("turret", "_potential_targets")]
+script = ExtResource("2_ae7t5")
+turret = NodePath("..")
+_potential_targets = [NodePath("../../../../Node2D")]
+metadata/_custom_type_script = "uid://trqdsrj51ohv"
+
+[node name="ShipMovement" type="Node" parent="Ship" node_paths=PackedStringArray("ship")]
+script = ExtResource("6_w5m82")
+ship = NodePath("..")
+metadata/_custom_type_script = "uid://pdd1g6mbnf3w"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ship"]
+shape = SubResource("CapsuleShape2D_o0hhd")
+metadata/_edit_lock_ = true

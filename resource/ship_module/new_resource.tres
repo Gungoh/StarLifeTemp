@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ModuleBlueprint" load_steps=2 format=3 uid="uid://tvmgnm67cn87"]
+
+[ext_resource type="Script" uid="uid://bu1qw8vqtd2rg" path="res://scripts/core/resource/module/ModuleBluprint.gd" id="1_2nyul"]
+
+[resource]
+script = ExtResource("1_2nyul")
+module_name = "未命名模块"
+module_type = 0
+power_consumption = 0.0
+core_position = Vector2i(0, 0)
+crew_requirement = 0
+supply_cost = 0
+base_price = 1000
+install_cost = 1000
+mass = 1000.0
+metadata/_custom_type_script = "uid://bu1qw8vqtd2rg"

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://40l3x7vxtaek"]
+
+[ext_resource type="Script" uid="uid://deo30nwwy41ln" path="res://scripts/core/instance/WeaponInstance.gd" id="1_dhgv4"]
+[ext_resource type="Texture2D" uid="uid://d2vowngpp8u1j" path="res://icon.svg" id="2_5yw7h"]
+
+[node name="Weapon" type="Node2D"]
+script = ExtResource("1_dhgv4")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_5yw7h")

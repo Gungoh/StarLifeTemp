@@ -1,0 +1,202 @@
+[gd_scene load_steps=3 format=3 uid="uid://b2g8x3vwjgxaa"]
+
+[ext_resource type="Script" uid="uid://bqhnnkgrsspks" path="res://scripts/core/ui/CabinUI/CargoInfoPanel.gd" id="1_h0u3m"]
+[ext_resource type="Texture2D" uid="uid://cdhdhvci8pckc" path="res://resource/sprite_test/icon64.png" id="2_g2esr"]
+
+[node name="CargoInfoPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h0u3m")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 160.0
+offset_top = 200.0
+offset_right = -140.0
+offset_bottom = 1000.0
+grow_horizontal = 2
+
+[node name="Title" type="Label" parent="Panel"]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+offset_left = 146.0
+offset_top = -32.0
+offset_right = -146.0
+offset_bottom = 32.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "详情"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Introduction" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 23.0
+offset_bottom = 261.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+
+[node name="ColorRect" type="ColorRect" parent="Panel/Introduction"]
+layout_mode = 2
+color = Color(0.298039, 0.298039, 0.298039, 1)
+
+[node name="Icon" type="TextureRect" parent="Panel/Introduction/ColorRect"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 72.0
+offset_bottom = 68.0
+texture = ExtResource("2_g2esr")
+
+[node name="Name" type="Label" parent="Panel/Introduction/ColorRect"]
+layout_mode = 1
+offset_left = 87.0
+offset_top = 9.0
+offset_right = 207.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 28
+text = "名称:金属"
+vertical_alignment = 1
+
+[node name="Type" type="Label" parent="Panel/Introduction/ColorRect"]
+layout_mode = 1
+offset_left = 269.0
+offset_top = 9.0
+offset_right = 389.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 28
+text = "类型:材料"
+vertical_alignment = 1
+
+[node name="TextEdit" type="TextEdit" parent="Panel/Introduction/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 73.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "普通的金属"
+placeholder_text = "该材料并未设置介绍!!"
+editable = false
+selecting_enabled = false
+wrap_mode = 1
+
+[node name="Market" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 266.0
+offset_bottom = 551.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ColorRect" type="ColorRect" parent="Panel/Market"]
+layout_mode = 2
+color = Color(0.298039, 0.298039, 0.298039, 1)
+
+[node name="TextEdit" type="TextEdit" parent="Panel/Market/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "市场动态:
+-基础价格:$10 
+-近期趋势：▼5%
+-最高价:$22(洛塔21d) 
+-最低价:$2.80(格利泽581d)
+"
+placeholder_text = "该材料并未设置介绍!!"
+editable = false
+selecting_enabled = false
+
+[node name="Mission" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 551.0
+offset_bottom = -55.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ColorRect" type="ColorRect" parent="Panel/Mission"]
+layout_mode = 2
+color = Color(0.298039, 0.298039, 0.298039, 1)
+
+[node name="TextEdit" type="TextEdit" parent="Panel/Mission/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "关联任务: 
+-武器研发：320/100
+-空间站建设：320/500 "
+placeholder_text = "该材料并未设置介绍!!"
+editable = false
+selecting_enabled = false
+
+[node name="CloseButton" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 328.0
+offset_top = 745.0
+offset_right = -12.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "关闭"
+
+[node name="TradeButton" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 745.0
+offset_right = -327.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "出售"
+
+[connection signal="pressed" from="Panel/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="Panel/TradeButton" to="." method="_on_trade_button_pressed"]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UIViewConfig" load_steps=3 format=3 uid="uid://dtp71rximvx4v"]
+
+[ext_resource type="PackedScene" uid="uid://cxyxphhmg5hwn" path="res://scenes/ui/ship_ui/ShipView.tscn" id="1_qobdg"]
+[ext_resource type="Script" uid="uid://crrie6ha3cat5" path="res://scripts/core/ui/UIViewConfig.gd" id="2_0sbia"]
+
+[resource]
+script = ExtResource("2_0sbia")
+id = &"ShipView"
+prefab = ExtResource("1_qobdg")
+is_loaded = true
+metadata/_custom_type_script = "uid://crrie6ha3cat5"

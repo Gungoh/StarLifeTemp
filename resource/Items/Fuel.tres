@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ResourceItem" load_steps=2 format=3 uid="uid://bqqfnkidytsly"]
+
+[ext_resource type="Script" uid="uid://bmlvtut7rpfqi" path="res://scripts/core/resource/items/ResourceItem.gd" id="1_uypw5"]
+
+[resource]
+script = ExtResource("1_uypw5")
+id = "Fuel"
+type = 4
+item_name = "燃料"
+description = "舰船超空间航行过程中所需要的燃料"
+value_per_unit = 1.0
+density = 1.0
+stackable = true
+max_stack = 99999
+metadata = {
+"custom_data": null
+}
+metadata/_custom_type_script = "uid://bmlvtut7rpfqi"

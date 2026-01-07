@@ -1,0 +1,99 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbej0kfp0ikca"]
+
+[ext_resource type="Script" uid="uid://by2bbt313rrt3" path="res://scripts/core/ui/CabinUI/CargoBar.gd" id="1_nlgqq"]
+[ext_resource type="Texture2D" uid="uid://cdhdhvci8pckc" path="res://resource/sprite_test/icon64.png" id="2_ro7ml"]
+
+[node name="CargoBar" type="ColorRect"]
+custom_minimum_size = Vector2(0, 64)
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.05
+offset_bottom = -64.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0.700989, 0.707461, 1)
+script = ExtResource("1_nlgqq")
+
+[node name="Icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -32.0
+offset_right = 64.0
+offset_bottom = 32.0
+grow_vertical = 2
+texture = ExtResource("2_ro7ml")
+
+[node name="Name" type="Label" parent="."]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 73.0
+offset_top = -32.0
+offset_right = 201.0
+offset_bottom = 32.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "金属"
+vertical_alignment = 1
+
+[node name="Number" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 222.0
+offset_top = -27.0
+offset_right = 338.0
+offset_bottom = 28.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "X1000"
+
+[node name="Hold" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 455.0
+offset_top = -27.0
+offset_right = 571.0
+offset_bottom = 28.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "X1000"
+
+[node name="Price" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 385.0
+offset_top = -27.0
+offset_right = 501.0
+offset_bottom = 28.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "X1000"
+
+[node name="Change" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 567.0
+offset_top = -27.0
+offset_right = 683.0
+offset_bottom = 28.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "X1000"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://cgb18rtcab488"]
+
+[ext_resource type="Script" uid="uid://cfnsif3ijw7h0" path="res://scripts/core/camera/ShipViewCamera.gd" id="1_cpr0p"]
+[ext_resource type="Script" uid="uid://cilvo5x2cn54d" path="res://scripts/core/game/LaunchGame.gd" id="1_s0nni"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_s0nni")
+
+[node name="Background" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="Background"]
+
+[node name="ShipViewCamera" type="Camera2D" parent="."]
+top_level = true
+offset = Vector2(360, 640)
+limit_smoothed = true
+script = ExtResource("1_cpr0p")

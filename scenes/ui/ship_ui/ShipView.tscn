@@ -1,0 +1,377 @@
+[gd_scene load_steps=3 format=3 uid="uid://cxyxphhmg5hwn"]
+
+[ext_resource type="Script" uid="uid://bmarnmn8b4ld8" path="res://scripts/core/ui/ship_ui/ShipView.gd" id="1_uw2rj"]
+[ext_resource type="Texture2D" uid="uid://d2vowngpp8u1j" path="res://icon.svg" id="2_r57o3"]
+
+[node name="ShipView" type="Control"]
+layout_mode = 3
+anchor_top = 0.569
+anchor_right = 1.0
+anchor_bottom = 0.589
+offset_top = -538.32
+offset_bottom = 456.08
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uw2rj")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 64.0
+grow_horizontal = 2
+color = Color(1.73271e-06, 0.63337, 0.63337, 1)
+
+[node name="InfoBar" type="GridContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 3
+
+[node name="StructurePanel" type="HBoxContainer" parent="ColorRect/InfoBar"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/InfoBar/StructurePanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/InfoBar/StructurePanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "结构值: "
+
+[node name="ProgressBar" type="ProgressBar" parent="ColorRect/InfoBar/StructurePanel"]
+custom_minimum_size = Vector2(100, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+step = 1.0
+value = 30.0
+
+[node name="SpeedPanel" type="HBoxContainer" parent="ColorRect/InfoBar"]
+layout_mode = 2
+size_flags_vertical = 6
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/InfoBar/SpeedPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/InfoBar/SpeedPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "速度: 100"
+
+[node name="EnergyPanel" type="HBoxContainer" parent="ColorRect/InfoBar"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/InfoBar/EnergyPanel"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/InfoBar/EnergyPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "能源: 10/40"
+
+[node name="EnergyPanel2" type="HBoxContainer" parent="ColorRect/InfoBar"]
+visible = false
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/InfoBar/EnergyPanel2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/InfoBar/EnergyPanel2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "能源: 10/40"
+
+[node name="ShipViewUI" type="Control" parent="."]
+layout_mode = 2
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 64.0
+offset_right = 710.0
+offset_bottom = 1020.0
+
+[node name="SwitchViewButton" type="Button" parent="ShipViewUI"]
+layout_mode = 2
+offset_left = 605.0
+offset_top = 478.0
+offset_right = 693.0
+offset_bottom = 541.0
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+toggle_mode = true
+text = "模块"
+
+[node name="GridContainer" type="GridContainer" parent="ShipViewUI"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="CoatingButton" type="Button" parent="ShipViewUI/GridContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "涂装"
+
+[node name="LogButton2" type="Button" parent="ShipViewUI/GridContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "日志"
+
+[node name="ModuleViewUI" type="Control" parent="."]
+layout_mode = 2
+anchors_preset = 0
+offset_left = 10.0
+offset_top = 64.0
+offset_right = 710.0
+offset_bottom = 1020.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ModuleViewUI"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -260.5
+offset_right = -7.0
+offset_bottom = 98.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="SwitchViewButton" type="Button" parent="ModuleViewUI/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+toggle_mode = true
+text = "方案"
+
+[node name="SwitchViewButton3" type="Button" parent="ModuleViewUI/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+toggle_mode = true
+text = "自动"
+
+[node name="SwitchViewButton4" type="Button" parent="ModuleViewUI/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+toggle_mode = true
+text = "清空"
+
+[node name="SwitchViewButton5" type="Button" parent="ModuleViewUI/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+toggle_mode = true
+text = "保存"
+
+[node name="ShipViewButton" type="Button" parent="ModuleViewUI/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+toggle_mode = true
+text = "返回"
+
+[node name="TabContainer" type="TabContainer" parent="ModuleViewUI"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 243.5
+offset_bottom = 452.5
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+tabs_position = 1
+
+[node name="AllTab" type="ScrollContainer" parent="ModuleViewUI/TabContainer"]
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ModuleViewUI/TabContainer/AllTab"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel3" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel4" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel5" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel6" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel7" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel8" type="Panel" parent="ModuleViewUI/TabContainer/AllTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="EnegyTab" type="ScrollContainer" parent="ModuleViewUI/TabContainer"]
+visible = false
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ModuleViewUI/TabContainer/EnegyTab"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel3" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel4" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel5" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel6" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel7" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel8" type="Panel" parent="ModuleViewUI/TabContainer/EnegyTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="WeaponTab" type="ScrollContainer" parent="ModuleViewUI/TabContainer"]
+visible = false
+custom_minimum_size = Vector2(120, 60)
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ModuleViewUI/TabContainer/WeaponTab"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel2" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel3" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel4" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel5" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel6" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel7" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Panel8" type="Panel" parent="ModuleViewUI/TabContainer/WeaponTab/HBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 64.0
+offset_right = -10.0
+offset_bottom = 696.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="ZoomInButton" type="Button" parent="Control"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 94.0
+offset_top = 33.0
+offset_right = 158.0
+offset_bottom = 97.0
+theme_override_font_sizes/font_size = 32
+text = "+"
+
+[node name="ZoomOutButton" type="Button" parent="Control"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 33.0
+offset_right = 74.0
+offset_bottom = 97.0
+theme_override_font_sizes/font_size = 32
+text = "-"
+
+[node name="MapButton" type="Button" parent="Control"]
+layout_mode = 2
+offset_left = 564.0
+offset_right = 700.0
+offset_bottom = 136.0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+icon = ExtResource("2_r57o3")

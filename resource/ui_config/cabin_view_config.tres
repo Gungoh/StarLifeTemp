@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="UIViewConfig" load_steps=3 format=3 uid="uid://de3bx5eis0qta"]
+
+[ext_resource type="PackedScene" uid="uid://cbsb571crxo5n" path="res://scenes/ui/CabinUI/CabinView.tscn" id="1_mbvyu"]
+[ext_resource type="Script" uid="uid://crrie6ha3cat5" path="res://scripts/core/ui/UIViewConfig.gd" id="1_v45ch"]
+
+[resource]
+script = ExtResource("1_v45ch")
+id = &"CabinView"
+prefab = ExtResource("1_mbvyu")
+metadata/_custom_type_script = "uid://crrie6ha3cat5"

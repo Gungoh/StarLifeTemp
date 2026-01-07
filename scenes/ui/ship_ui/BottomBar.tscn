@@ -1,0 +1,58 @@
+[gd_scene load_steps=3 format=3 uid="uid://cs3vqui3updbj"]
+
+[ext_resource type="Script" uid="uid://ccnjl1at1vnwl" path="res://scripts/core/ui/ship_ui/BottomBar.gd" id="1_1vpem"]
+[ext_resource type="ButtonGroup" uid="uid://c4xsitoy8rt7g" path="res://resource/button_group/bottom_bar.tres" id="2_ijlrx"]
+
+[node name="BottomBar" type="HBoxContainer"]
+custom_minimum_size = Vector2(0, 60)
+anchors_preset = -1
+anchor_top = 0.953
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -19.84
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 1
+script = ExtResource("1_1vpem")
+
+[node name="ShipButton" type="Button" parent="."]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("2_ijlrx")
+text = "舰船"
+
+[node name="CabinButton" type="Button" parent="."]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("2_ijlrx")
+text = "仓库"
+
+[node name="TerminalButton" type="Button" parent="."]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("2_ijlrx")
+text = "终端"
+
+[node name="OtherButton" type="Button" parent="."]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("2_ijlrx")
+text = "其他"
+
+[node name="SettingButton" type="Button" parent="."]
+custom_minimum_size = Vector2(128, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+toggle_mode = true
+button_group = ExtResource("2_ijlrx")
+text = "设置"
